@@ -6,7 +6,7 @@
 /*   By: aktsuji <aktsuji@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/21 14:41:00 by aktsuji           #+#    #+#             */
-/*   Updated: 2025/11/21 17:12:04 by aktsuji          ###   ########.fr       */
+/*   Updated: 2025/11/21 17:16:33 by aktsuji          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,25 +28,6 @@ static bool	contains_newline(const char *str)
 	return (false);
 }
 
-// #include <stdio.h>
-
-// void test_contains_newline(char *str)
-// {
-// 	bool result = contains_newline(str);
-// 	if (result)
-// 		printf("contain new line\n");
-// 	else
-// 		printf("doesn't contain new line\n");
-// }
-
-// int main()
-// {
-// 	test_contains_newline(NULL);
-// 	test_contains_newline("");
-// 	test_contains_newline("abcd\n");
-// 	test_contains_newline("aaaaaa");
-// }
-
 static char	*join(char *backup, char *buffer)
 {
 	char	*joined;
@@ -60,29 +41,6 @@ static char	*join(char *backup, char *buffer)
 	free(backup);
 	return (joined);
 }
-
-// #include <stdio.h>
-// #include <string.h>
-
-// void test_join(char *backup, char *buffer)
-// {
-// 	char *b;
-// 	if (backup != NULL)
-// 		b = strdup(backup);
-// 	else
-// 		b = NULL;
-// 	char *joined = join(b, buffer);
-// 	printf("|%s|\n", joined);
-// }
-
-// int main()
-// {
-// 	test_join("abcd", "1234");
-// 	test_join(NULL, "1234");
-// 	test_join("", "1234");
-// 	test_join("abcd", "");
-// 	test_join("", "");
-// }
 
 static char	*extract_line(char *backup)
 {
@@ -103,21 +61,6 @@ static char	*extract_line(char *backup)
 	ft_strlcpy(line, backup, length + 1);
 	return (line);
 }
-
-// #include <stdio.h>
-// void test_extract_line(char *backup)
-// {
-// 	char *line = extract_line(backup);
-// 	printf("%s", line);
-// 	free(line);
-// }
-
-// int main()
-// {
-// 	test_extract_line("");
-// 	test_extract_line("abcd");
-// 	test_extract_line("abcd\n1234\n");
-// }
 
 static char	*trim(char *backup)
 {
@@ -144,24 +87,6 @@ static char	*trim(char *backup)
 	return (res);
 }
 
-// #include <stdio.h>
-// #include <string.h>
-
-// void test_trim(char *backup)
-// {
-// 	char *b = strdup(backup);
-// 	b = trim(b);
-// 	printf("|%s|\n", b);
-// 	free(b);
-// }
-
-// int main()
-// {
-// 	test_trim("");
-// 	test_trim("abcd");
-// 	test_trim("abcd\naaa\n123\nmmmm");
-// }
-
 char	*get_next_line(int fd)
 {
 	static char	*backup = NULL;
@@ -172,8 +97,6 @@ char	*get_next_line(int fd)
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
 	buffer = malloc(BUFFER_SIZE + 1);
-	if (buffer == NULL)
-		return NULL;
 	while (!contains_newline(backup))
 	{
 		read_size = read(fd, buffer, BUFFER_SIZE);
@@ -186,7 +109,7 @@ char	*get_next_line(int fd)
 	if (backup == NULL || ft_strlen(backup) == 0)
 	{
 		free(backup);
-		return NULL;
+		return (NULL);
 	}
 	next_line = extract_line(backup);
 	backup = trim(backup);
