@@ -6,7 +6,7 @@
 /*   By: aktsuji <aktsuji@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/21 14:41:00 by aktsuji           #+#    #+#             */
-/*   Updated: 2025/11/21 18:14:47 by aktsuji          ###   ########.fr       */
+/*   Updated: 2025/11/21 18:26:36 by aktsuji          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,7 +67,7 @@ static char	*extract_line(char **backup, char *buffer)
 	return (line);
 }
 
-static char	*trim(char *backup)
+static char	*trim(char *backup, char **next_line)
 {
 	size_t	length;
 	size_t	res_size;
@@ -88,6 +88,7 @@ static char	*trim(char *backup)
 	if (res == NULL)
 	{
 		free(backup);
+		*next_line = NULL;
 		return (NULL);
 	}
 	ft_strlcpy(res, backup + length, res_size);
@@ -105,6 +106,8 @@ char	*get_next_line(int fd)
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
 	buffer = malloc(BUFFER_SIZE + 1);
+	if (buffer == NULL)
+		return (free_buf(&backup));
 	while (!contains_newline(backup))
 	{
 		read_size = read(fd, buffer, BUFFER_SIZE);
@@ -113,13 +116,11 @@ char	*get_next_line(int fd)
 		buffer[read_size] = '\0';
 		backup = join(backup, buffer);
 		if (backup == NULL)
-			return (NULL);
+			return (free_buf(&buffer));
 	}
 	next_line = extract_line(&backup, buffer);
 	if (next_line == NULL)
 		return (free_buf(&backup));
-	backup = trim(backup);
-	if (backup == NULL)
-		return (NULL);
+	backup = trim(backup, &next_line);
 	return (next_line);
 }

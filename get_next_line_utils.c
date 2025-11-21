@@ -6,7 +6,7 @@
 /*   By: aktsuji <aktsuji@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/21 15:08:50 by aktsuji           #+#    #+#             */
-/*   Updated: 2025/11/21 18:14:12 by aktsuji          ###   ########.fr       */
+/*   Updated: 2025/11/21 18:28:02 by aktsuji          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,11 +76,11 @@ size_t	ft_strlcat(char *dst, const char *src, size_t size)
 	return (answer);
 }
 
-void	*free_buf(char **backup)
+void	*free_buf(char **buf)
 {
-	if (*backup == NULL)
-		return NULL;
-	free(*backup);
-	*backup = NULL;
+	if (*buf == NULL)
+		return (NULL);
+	free(*buf);
+	*buf = NULL;
 	return (NULL);
 }
