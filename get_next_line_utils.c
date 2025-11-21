@@ -6,7 +6,7 @@
 /*   By: aktsuji <aktsuji@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/21 15:08:50 by aktsuji           #+#    #+#             */
-/*   Updated: 2025/11/21 16:34:37 by aktsuji          ###   ########.fr       */
+/*   Updated: 2025/11/21 18:14:12 by aktsuji          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,21 +36,6 @@ size_t	ft_strlcpy(char *dst, const char *src, size_t size)
 	}
 	dst[i] = '\0';
 	return (ft_strlen(src));
-}
-
-char	*ft_strdup(const char *s)
-{
-	char	*duplicated_str;
-	size_t	duplicate_size;
-
-	if (s == NULL)
-		NULL;
-	duplicate_size = ft_strlen(s) + 1;
-	duplicated_str = (char *)malloc(duplicate_size);
-	if (duplicated_str == NULL)
-		return (NULL);
-	ft_strlcpy(duplicated_str, s, duplicate_size);
-	return (duplicated_str);
 }
 
 char	*ft_strjoin(char const *s1, char const *s2)
@@ -89,4 +74,13 @@ size_t	ft_strlcat(char *dst, const char *src, size_t size)
 	else
 		answer += dst_len;
 	return (answer);
+}
+
+void	*free_buf(char **backup)
+{
+	if (*backup == NULL)
+		return NULL;
+	free(*backup);
+	*backup = NULL;
+	return (NULL);
 }

@@ -6,7 +6,7 @@
 /*   By: aktsuji <aktsuji@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/21 14:41:00 by aktsuji           #+#    #+#             */
-/*   Updated: 2025/11/21 17:16:33 by aktsuji          ###   ########.fr       */
+/*   Updated: 2025/11/21 18:14:47 by aktsuji          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,21 +36,24 @@ static char	*join(char *backup, char *buffer)
 		joined = ft_strjoin("", buffer);
 	else
 		joined = ft_strjoin(backup, buffer);
+	free(backup);
 	if (joined == NULL)
 		return (NULL);
-	free(backup);
 	return (joined);
 }
 
-static char	*extract_line(char *backup)
+static char	*extract_line(char **backup, char *buffer)
 {
 	size_t	length;
 	char	*line;
 
+	free(buffer);
+	if (*backup == NULL || ft_strlen(*backup) == 0)
+		return (free_buf(backup));
 	length = 0;
-	while (backup[length] != '\0')
+	while ((*backup)[length] != '\0')
 	{
-		if (backup[length] == '\n')
+		if ((*backup)[length] == '\n')
 		{
 			length++;
 			break ;
@@ -58,7 +61,9 @@ static char	*extract_line(char *backup)
 		length++;
 	}
 	line = malloc(length + 1);
-	ft_strlcpy(line, backup, length + 1);
+	if (line == NULL)
+		return (NULL);
+	ft_strlcpy(line, *backup, length + 1);
 	return (line);
 }
 
@@ -81,7 +86,10 @@ static char	*trim(char *backup)
 	res_size = ft_strlen(backup) - length + 1;
 	res = malloc(res_size);
 	if (res == NULL)
+	{
+		free(backup);
 		return (NULL);
+	}
 	ft_strlcpy(res, backup + length, res_size);
 	free(backup);
 	return (res);
@@ -104,14 +112,14 @@ char	*get_next_line(int fd)
 			break ;
 		buffer[read_size] = '\0';
 		backup = join(backup, buffer);
+		if (backup == NULL)
+			return (NULL);
 	}
-	free(buffer);
-	if (backup == NULL || ft_strlen(backup) == 0)
-	{
-		free(backup);
-		return (NULL);
-	}
-	next_line = extract_line(backup);
+	next_line = extract_line(&backup, buffer);
+	if (next_line == NULL)
+		return (free_buf(&backup));
 	backup = trim(backup);
+	if (backup == NULL)
+		return (NULL);
 	return (next_line);
 }
