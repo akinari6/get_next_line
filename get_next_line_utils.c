@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line_utils.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: akinari <akinari@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aktsuji <aktsuji@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/21 15:08:50 by aktsuji           #+#    #+#             */
-/*   Updated: 2025/12/13 16:22:48 by akinari          ###   ########.fr       */
+/*   Updated: 2025/12/13 16:56:03 by aktsuji          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,33 +68,29 @@ char	*ft_strjoin(char *s1, char const *s2)
 	char	*joined_str;
 
 	size = ft_strlen(s2) + 1;
-    if (s1 != NULL)
-        size += ft_strlen(s1);
+	if (s1 != NULL)
+		size += ft_strlen(s1);
 	joined_str = malloc(size);
 	if (joined_str == NULL)
-        return safe_free(&s1);
-    if (s1 != NULL)
-	    ft_strlcpy(joined_str, s1, size);
+		return (safe_free(&s1));
+	joined_str[0] = '\0';
+	if (s1 != NULL)
+		ft_strlcpy(joined_str, s1, size);
 	ft_strlcat(joined_str, s2, size);
-    safe_free(&s1);
+	safe_free(&s1);
 	return (joined_str);
 }
 
-int contain_new_line(char *str)
+int	contain_new_line(char *str)
 {
-    int i;
+	int	i;
 
-    i = 0;
-    while (str[i] != '\0')
-    {
-        if (str[i] == '\n')
-            return true;
-        i++;
-    }
-    return false;
+	i = 0;
+	while (str[i] != '\0')
+	{
+		if (str[i] == '\n')
+			return (true);
+		i++;
+	}
+	return (false);
 }
-
-
-
-
-
