@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line_utils.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aktsuji <aktsuji@student.42tokyo.jp>       +#+  +:+       +#+        */
+/*   By: akinari <akinari@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/21 15:08:50 by aktsuji           #+#    #+#             */
-/*   Updated: 2025/11/21 18:28:02 by aktsuji          ###   ########.fr       */
+/*   Updated: 2025/12/13 16:22:48 by akinari          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,20 +38,6 @@ size_t	ft_strlcpy(char *dst, const char *src, size_t size)
 	return (ft_strlen(src));
 }
 
-char	*ft_strjoin(char const *s1, char const *s2)
-{
-	size_t	size;
-	char	*joined_str;
-
-	size = ft_strlen(s1) + ft_strlen(s2) + 1;
-	joined_str = malloc(size);
-	if (joined_str == NULL)
-		return (NULL);
-	ft_strlcpy(joined_str, s1, size);
-	ft_strlcat(joined_str, s2, size);
-	return (joined_str);
-}
-
 size_t	ft_strlcat(char *dst, const char *src, size_t size)
 {
 	size_t	dst_len;
@@ -76,11 +62,39 @@ size_t	ft_strlcat(char *dst, const char *src, size_t size)
 	return (answer);
 }
 
-void	*free_buf(char **buf)
+char	*ft_strjoin(char *s1, char const *s2)
 {
-	if (*buf == NULL)
-		return (NULL);
-	free(*buf);
-	*buf = NULL;
-	return (NULL);
+	size_t	size;
+	char	*joined_str;
+
+	size = ft_strlen(s2) + 1;
+    if (s1 != NULL)
+        size += ft_strlen(s1);
+	joined_str = malloc(size);
+	if (joined_str == NULL)
+        return safe_free(&s1);
+    if (s1 != NULL)
+	    ft_strlcpy(joined_str, s1, size);
+	ft_strlcat(joined_str, s2, size);
+    safe_free(&s1);
+	return (joined_str);
 }
+
+int contain_new_line(char *str)
+{
+    int i;
+
+    i = 0;
+    while (str[i] != '\0')
+    {
+        if (str[i] == '\n')
+            return true;
+        i++;
+    }
+    return false;
+}
+
+
+
+
+
